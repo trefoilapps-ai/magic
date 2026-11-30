@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#140d1b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="АстралКод" />
+  <title>АстралКод — Психоматрица, Код Тысячника и Сюцай</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #120b18;
+      --bg-card: rgba(31, 20, 40, 0.78);
+      --bg-card-soft: rgba(45, 29, 58, 0.55);
+      --border-glow: rgba(244, 184, 204, 0.22);
+      --border-strong: rgba(244, 184, 204, 0.45);
+      --rose-quartz: #f4b8cc;
+      --rose-bright: #ff8fb3;
+      --champagne: #f5deb3;
+      --gold: #eab308;
+      --violet-accent: #a855f7;
+      --mint-accent: #34d399;
+      --text-main: #fdf6f9;
+      --text-muted: #c8b6c9;
+      --text-dim: #937d96;
+      --shadow-card: 0 18px 42px rgba(6, 3, 10, 0.55);
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(168, 85, 247, 0.22), transparent 42%),
+        radial-gradient(circle at 85% 18%, rgba(244, 184, 204, 0.18), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(234, 179, 8, 0.12), transparent 50%),
+        var(--bg-deep);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: 0.01em;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius-xl);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f4b8cc 0%, #a855f7 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #140d1b;
+      box-shadow: 0 6px 20px rgba(244, 184, 204, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 24px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #fff5f8, #f4b8cc, #f5deb3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .btn-install {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(244, 184, 204, 0.14);
+      color: var(--rose-quartz);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-install:hover {
+      background: rgba(244, 184, 204, 0.26);
+      transform: translateY(-1px);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      background: rgba(24, 15, 32, 0.7);
+      padding: 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border-glow);
+      max-width: 440px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #f4b8cc 0%, #d884a6 100%);
+      color: #160c1f;
+      box-shadow: 0 4px 16px rgba(244, 184, 204, 0.35);
+    }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--rose-quartz);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background: rgba(244, 184, 204, 0.14);
+      color: var(--rose-quartz);
+      border: 1px solid rgba(244, 184, 204, 0.3);
+    }
+
+    .badge.gold {
+      background: rgba(234, 179, 8, 0.16);
+      color: #fde047;
+      border-color: rgba(234, 179, 8, 0.38);
+    }
+
+    .badge.mint {
+      background: rgba(52, 211, 153, 0.15);
+      color: #6ee7b7;
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    .badge.violet {
+      background: rgba(168, 85, 247, 0.18);
+      color: #d8b4fe;
+      border-color: rgba(168, 85, 247, 0.38);
+    }
+
+    /* Form Controls */
+    .input-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    @media (max-width: 680px) {
+      .input-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-glow);
+      background: rgba(17, 10, 24, 0.82);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--rose-quartz);
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.85) sepia(0.2) saturate(2) hue-rotate(300deg);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      padding: 12px 22px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: linear-gradient(135deg, #f4b8cc 0%, #c084fc 100%);
+      color: #150b1e;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(244, 184, 204, 0.32);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(244, 184, 204, 0.45);
+    }
+
+    .btn-secondary {
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: rgba(244, 184, 204, 0.1);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(244, 184, 204, 0.2);
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    .presets span {
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip:hover {
+      border-color: var(--rose-quartz);
+      color: var(--rose-quartz);
+    }
+
+    /* Main Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Working Numbers Strip */
+    .work-nums {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 560px) {
+      .work-nums {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .stat-box {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-box .lbl {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-bottom: 3px;
+    }
+
+    .stat-box .val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--champagne);
+      line-height: 1.1;
+    }
+
+    /* Thousand Code Showcase */
+    .thousand-hero {
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.14), rgba(168, 85, 247, 0.16));
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .thousand-formula {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 10px 0;
+    }
+
+    .num-pill {
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(15, 9, 22, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .num-pill.hit {
+      border-color: #fde047;
+      background: rgba(234, 179, 8, 0.22);
+      color: #fef08a;
+      box-shadow: 0 0 14px rgba(234, 179, 8, 0.25);
+    }
+
+    .power-meter {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin: 10px 0 6px;
+    }
+
+    .power-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f4b8cc, #fde047, #a855f7);
+      transition: width 0.4s ease;
+    }
+
+    .age-banner {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(18, 11, 24, 0.72);
+      border-left: 3px solid var(--rose-quartz);
+      font-size: 13px;
+    }
+
+    /* Pythagoras Matrix 3x3 */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .cell {
+      background: rgba(18, 11, 24, 0.78);
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .cell:hover, .cell.selected {
+      border-color: var(--rose-quartz);
+      background: rgba(244, 184, 204, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .cell-name {
+      font-size: 11px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .cell-digits {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--rose-quartz);
+      margin: 4px 0;
+      min-height: 30px;
+    }
+
+    .cell-digits.empty {
+      color: rgba(200, 182, 201, 0.35);
+      font-size: 18px;
+    }
+
+    .cell-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .cell-detail-box {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    /* Lines of power */
+    .lines-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .lines-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .line-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: rgba(18, 11, 24, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      font-size: 12.5px;
+    }
+
+    .line-count {
+      font-weight: 700;
+      color: var(--champagne);
+      background: rgba(245, 222, 179, 0.14);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Sychai & Money Code */
+    .sychai-pair {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .sychai-pair {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sychai-card {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .sychai-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--rose-quartz);
+      line-height: 1;
+    }
+
+    .digits-strip {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 6px;
+      margin: 12px 0;
+    }
+
+    .d-pill {
+      text-align: center;
+      padding: 7px 2px;
+      border-radius: 10px;
+      background: rgba(18, 11, 24, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+    }
+
+    .d-pill.active {
+      border-color: var(--rose-quartz);
+      background: rgba(244, 184, 204, 0.16);
+    }
+
+    .d-pill.highlight {
+      border-color: #fde047;
+      background: rgba(234, 179, 8, 0.18);
+    }
+
+    /* Tags & Labels */
+    .tag-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tag-item {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(18, 11, 24, 0.72);
+      border: 1px solid var(--border-glow);
+    }
+
+    .tag-item.karma {
+      border-left: 3px solid #f43f5e;
+    }
+
+    .tag-item.gift {
+      border-left: 3px solid #34d399;
+    }
+
+    .tag-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--champagne);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tag-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Summary Block */
+    .summary-box {
+      background: linear-gradient(160deg, rgba(45, 29, 58, 0.85), rgba(22, 13, 30, 0.92));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    @media (max-width: 560px) {
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sum-item {
+      background: rgba(15, 9, 22, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+
+    .sum-item strong {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--rose-quartz);
+      margin-bottom: 4px;
+    }
+
+    .sum-item span {
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .summary-text {
+      font-size: 14px;
+      color: var(--text-main);
+      line-height: 1.65;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* Extra Meta Cards */
+    .meta-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .meta-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .meta-box {
+      background: rgba(18, 11, 24, 0.68);
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .meta-box .k {
+      font-size: 11px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .meta-box .v {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--champagne);
+      margin: 3px 0;
+    }
+
+    .meta-box .d {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* History */
+    .history-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hist-item {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-glow);
+      font-size: 12.5px;
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hist-item:hover {
+      border-color: var(--rose-quartz);
+    }
+
+    /* Compatibility */
+    .compat-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    @media (max-width: 780px) {
+      .compat-inputs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .compat-score {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(244, 184, 204, 0.14), rgba(168, 85, 247, 0.14));
+      border: 1px solid var(--border-strong);
+      margin-bottom: 14px;
+    }
+
+    .score-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 3px solid var(--rose-quartz);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--champagne);
+      flex-shrink: 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #231430;
+      color: #fff;
+      border: 1px solid var(--rose-quartz);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transition: all 0.28s ease;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Modal for iOS install hint */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 4, 14, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1000;
+    }
+
+    .modal-card {
+      max-width: 420px;
+      width: 100%;
+      background: #1d1227;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">✦</div>
+        <div>
+          <div class="brand-title serif">АстралКод</div>
+          <div class="brand-sub">Психоматрица · Код Тысячника · Сюцай-пульс</div>
+        </div>
+      </div>
+      <button id="installBtn" class="btn-install" type="button">
+        <span>📲</span>
+        <span id="installBtnText">Установить приложение</span>
+      </button>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="personal" type="button">Личный разбор</button>
+      <button class="tab-btn" data-tab="compat" type="button">Совместимость</button>
+    </div>
+
+    <!-- TAB 1: PERSONAL ANALYSIS -->
+    <section id="tab-personal">
+      <div class="card">
+        <div class="input-row">
+          <div class="field">
+            <label for="birthDate">Дата рождения</label>
+            <input id="birthDate" type="date" value="1985-07-18" />
+          </div>
+          <div class="field">
+            <label for="personName">Имя (необязательно)</label>
+            <input id="personName" type="text" placeholder="Например: Алина" />
+          </div>
+          <button id="calcBtn" class="btn-primary" type="button">Рассчитать код</button>
+        </div>
+
+        <div class="presets">
+          <span>Быстрый тест:</span>
+          <button class="chip" type="button" data-date="1985-07-18" data-name="Двойной тысячник">18.07.1985 (3912 + 3710)</button>
+          <button class="chip" type="button" data-date="2000-07-19" data-name="Код 1910">19.07.2000 (1910)</button>
+          <button class="chip" type="button" data-date="1996-07-23" data-name="Код 3710">23.07.1996 (3710)</button>
+          <button class="chip" type="button" data-date="1984-04-20" data-name="Код спортсмена">20.04.1984</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- LEFT COLUMN -->
+        <div>
+          <!-- THOUSAND CODE CARD -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">✦ Код Тысячника и масштаб</h2>
+              <span id="thousandBadge" class="badge gold">Проверка</span>
+            </div>
+
+            <div class="thousand-hero">
+              <div style="font-size: 12px; color: var(--text-muted);">Четырёхчисловая формула расчёта (N1 · N2 · N3 · N4):</div>
+              <div id="thousandFormula" class="thousand-formula"></div>
+              <div id="thousandHeadline" style="font-size: 16px; font-weight: 700; color: var(--champagne); margin-top: 4px;"></div>
+              <div class="power-meter"><div id="powerFill" class="power-fill" style="width: 50%;"></div></div>
+              <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-dim);">
+                <span>Базовый масштаб</span>
+                <span id="powerLabel">Мощность программы</span>
+                <span>Высший уровень (4711/4812)</span>
+              </div>
+              <div id="thousandAgeNote" class="age-banner"></div>
+            </div>
+
+            <div id="thousandDetails" style="font-size: 13.5px; color: var(--text-muted); line-height: 1.6;"></div>
+          </div>
+
+          <!-- PYTHAGORAS MATRIX -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">◈ Психоматрица Пифагора</h2>
+              <span id="destinyBadge" class="badge">Число Судьбы</span>
+            </div>
+
+            <div id="workNumsStrip" class="work-nums"></div>
+            <div id="matrixGrid" class="matrix-grid"></div>
+            <div id="cellDetail" class="cell-detail-box">Нажмите на любой сектор квадрата, чтобы открыть подробную расшифровку.</div>
+          </div>
+
+          <!-- SYCHAI & MONEY CODE -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">❂ Сюцай-пульс и Денежный код</h2>
+              <span id="moneyCodeBadge" class="badge mint">Пин-код</span>
+            </div>
+
+            <div id="sychaiCards" class="sychai-pair"></div>
+            <div style="font-size: 12px; color: var(--text-muted); margin-top: 8px;">Вибрации цифр 1–9 в дате (акцент на 2 — эмоции/дипломатия и 6 — комфорт/материя):</div>
+            <div id="digitsStrip" class="digits-strip"></div>
+            <div id="sychai26Text" style="font-size: 13.5px; color: var(--text-main); background: rgba(18,11,24,0.68); padding: 12px; border-radius: 12px; border: 1px solid var(--border-glow);"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div>
+          <!-- FINAL SUMMARY -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">❖ Итоговое саммари личности</h2>
+              <span class="badge violet">Синтез матрицы</span>
+            </div>
+
+            <div class="summary-box">
+              <div id="summaryTitle" style="font-size: 18px; font-weight: 700; color: var(--champagne);"></div>
+              <div id="summaryGrid" class="summary-grid"></div>
+              <div id="summaryNarrative" class="summary-text"></div>
+
+              <div class="actions-bar">
+                <button id="copyReportBtn" class="btn-secondary" type="button">📋 Скопировать разбор</button>
+                <button id="downloadPngBtn" class="btn-secondary" type="button">🖼️ Скачать карточку PNG</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- LABELS & KARMA -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">★ Коды призваний и Карма</h2>
+              <span id="tagsCountBadge" class="badge">Маркеры</span>
+            </div>
+            <div id="tagsList" class="tag-list"></div>
+          </div>
+
+          <!-- 8 LINES OF POWER -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">⬡ 8 линий силы матрицы</h2>
+            </div>
+            <div id="linesList" class="lines-list"></div>
+          </div>
+
+          <!-- TAROT, PERSONAL YEAR, TALISMAN -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">☾ Аркан, Личный год и Талисман</h2>
+            </div>
+            <div id="metaCards" class="meta-3"></div>
+          </div>
+
+          <!-- HISTORY -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">↺ Недавние расчёты</h2>
+              <button id="clearHistBtn" class="chip" type="button">Очистить</button>
+            </div>
+            <div id="historyList" class="history-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: COMPATIBILITY -->
+    <section id="tab-compat" class="hidden">
+      <div class="card">
+        <div class="compat-inputs">
+          <div class="field">
+            <label for="compatMode">Формат союза</label>
+            <select id="compatMode">
+              <option value="love">Любовная и семейная пара</option>
+              <option value="parent">Мама / Родитель и Ребёнок</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dateA">Дата рождения 1 (Вы / Родитель)</label>
+            <input id="dateA" type="date" value="1985-07-18" />
+          </div>
+          <div class="field">
+            <label for="dateB">Дата рождения 2 (Партнёр / Ребёнок)</label>
+            <input id="dateB" type="date" value="2018-06-29" />
+          </div>
+          <button id="calcCompatBtn" class="btn-primary" type="button">Проверить союз</button>
+        </div>
+      </div>
+
+      <div id="compatResult" class="card"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast">Готово</div>
+
+  <div id="iosModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 class="serif" style="font-size: 24px; color: var(--rose-quartz); margin-bottom: 10px;">Установка на iPhone / iPad</h3>
+      <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 12px;">
+        1. Нажмите кнопку <strong>«Поделиться»</strong> (квадрат со стрелкой вверх) в нижней панели Safari.<br/>
+        2. Выберите пункт <strong>«На экран „Домой“»</strong>.<br/>
+        3. Нажмите <strong>«Добавить»</strong> — приложение появится на рабочем столе и будет работать без интернета.
+      </p>
+      <button id="closeIosModal" class="btn-primary" style="width: 100%;" type="button">Понятно</button>
+    </div>
+  </div>
+
+  <canvas id="exportCanvas" width="1080" height="1920" style="display:none;"></canvas>
+
+  <script>
+    /* =========================================================
+       PWA MANIFEST & OFFLINE SERVICE WORKER (SELF-CONTAINED)
+       ========================================================= */
+    (function setupPWA() {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <defs>
+          <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f4b8cc"/>
+            <stop offset="100%" stop-color="#a855f7"/>
+          </linearGradient>
+        </defs>
+        <rect width="512" height="512" rx="112" fill="#140d1b"/>
+        <circle cx="256" cy="256" r="185" fill="none" stroke="url(#g)" stroke-width="18"/>
+        <text x="256" y="295" text-anchor="middle" font-family="Georgia, serif" font-size="180" font-weight="bold" fill="url(#g)">✦</text>
+      </svg>`;
+      const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+      const manifest = {
+        name: 'АстралКод — Психоматрица и Код Тысячника',
+        short_name: 'АстралКод',
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#120b18',
+        theme_color: '#140d1b',
+        icons: [
+          { src: iconUrl, sizes: '192x192', type: 'image/svg+xml' },
+          { src: iconUrl, sizes: '512x512', type: 'image/svg+xml' }
+        ]
+      };
+
+      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      const manifestLink = document.createElement('link');
+      manifestLink.rel = 'manifest';
+      manifestLink.href = URL.createObjectURL(manifestBlob);
+      document.head.appendChild(manifestLink);
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+        const swCode = `
+          const CACHE = 'astralkod-v4';
+          self.addEventListener('install', e => {
+            e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])).catch(() => {}));
+            self.skipWaiting();
+          });
+          self.addEventListener('activate', e => {
+            e.waitUntil(self.clients.claim());
+          });
+          self.addEventListener('fetch', e => {
+            if (e.request.method !== 'GET') return;
+            e.respondWith(
+              fetch(e.request).then(res => {
+                const clone = res.clone();
+                caches.open(CACHE).then(c => c.put(e.request, clone)).catch(() => {});
+                return res;
+              }).catch(() => caches.match(e.request))
+            );
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
+    })();
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    document.getElementById('installBtn').addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+        document.getElementById('iosModal').classList.remove('hidden');
+      } else {
+        showToast('Откройте меню браузера (⋮) и выберите «Установить приложение»');
+      }
+    });
+
+    document.getElementById('closeIosModal').addEventListener('click', () => {
+      document.getElementById('iosModal').classList.add('hidden');
+    });
+
+    /* =========================================================
+       NUMEROLOGY DATA & DICTIONARIES
+       ========================================================= */
+    const THOUSAND_DB = {
+      '1910': {
+        level: 'Уровень I · Светоносный и творческий масштаб',
+        power: 58,
+        title: 'Код 1910 — Творец, Лидер и Проводник Света',
+        desc: 'Знак ярких творческих натур (художники, дизайнеры, авторы, продюсеры) и людей, несущих свет и идею в массы. Важно быть на виду и реализовывать амбиции без гордыни, иначе нерастраченная энергия уходит в раздражение на близких.'
+      },
+      '2810': {
+        level: 'Уровень I · Энергетический и артистический масштаб',
+        power: 64,
+        title: 'Код 2810 — Созидатель, Артист и След в Истории',
+        desc: 'Один из самых выносливых и заряженных кодов. Даёт огромную работоспособность, тягу к новым знаниям, музыке, сцене и желание оставить заметный след. Критически важен надёжный тыл в лице семьи или верных соратников.'
+      },
+      '3710': {
+        level: 'Уровень I · Медийный и публичный масштаб',
+        power: 68,
+        title: 'Код 3710 — Слава, Харизма и Публичный Успех',
+        desc: 'Код публичности и сцены: человеку мало просто делать дело — ему нужно, чтобы о таланте узнали люди. Отлично раскрывается в медиа, кино, музыке, блогинге, ведении проектов. Важно беречь связь с родом и семьёй.'
+      },
+      '4610': {
+        level: 'Уровень I · Методологический и научный масштаб',
+        power: 72,
+        title: 'Код 4610 — Наставник, Учёный и Автор Систем',
+        desc: 'Насыщенная судьба, связанная с передачей глубокого опыта и созданием методик, упрощающих жизнь людям. Даже если громкая слава приходит не сразу, идеи и ученики такого человека продолжают масштабировать его дело.'
+      },
+      '2911': {
+        level: 'Уровень II · Мастер-код Наставничества (11)',
+        power: 78,
+        title: 'Код 2911 — Учитель, Психолог и Влияние Словом',
+        desc: 'Мастер-код наставничества, педагогики, психологии, тренерства и общественной деятельности. Даёт сильный дар убеждения. Успех открывается через духовный рост, союзников и отказ от зацикленности на обидах и голой материи.'
+      },
+      '3811': {
+        level: 'Уровень II · Мастер-код Высокого Интеллекта (11)',
+        power: 84,
+        title: 'Код 3811 — Интеллектуал, Просветитель и Ментор',
+        desc: 'Один из самых интеллектуальных знаков: тяга к обучению, созданию курсов, благотворительности и системной помощи людям. Главный ключ — усмирять эго, следить за образом жизни и ставить пользу выше амбиций.'
+      },
+      '3912': {
+        level: 'Уровень III · Редкий код Первооткрывателя (12)',
+        power: 90,
+        title: 'Код 3912 — Первооткрыватель и Масштабный Проект',
+        desc: 'Редкий код эрудированных новаторов. Просто учить других им мало — им важно открывать новые направления, строить свой бизнес, социальные фонды или крупные проекты с пользой для общества.'
+      },
+      '4711': {
+        level: 'Уровень IV · Высший код Влияния на Массы',
+        power: 96,
+        title: 'Код 4711 — Харизматичный Лидер Больших Масс',
+        desc: 'Редчайший код высшего порядка. Наделяет мощной харизмой, стратегическим чутьём и способностью вести за собой большие группы людей, меняя правила игры в своей сфере.'
+      },
+      '4812': {
+        level: 'Уровень IV · Максимальный код Эпохального Масштаба',
+        power: 100,
+        title: 'Код 4812 — Архитектор Крупных Систем и Влияния',
+        desc: 'Самый высокий и редкий код в системе. Огромный потенциал управления, масштабирования и влияния на массы, требующий безупречной внутренней дисциплины и ответственности за свои решения.'
+      }
+    };
+
+    const SECTOR_META = {
+      1: {
+        name: '1 · Характер',
+        interp: (c) => {
+          if (c === 0) return 'Мягкий, гибкий характер, умение подстраиваться и избегать лобовых конфликтов.';
+          if (c === 1) return 'Эгоистичный или ранимый склад: старается казаться сильнее, чем есть, не любит давления.';
+          if (c === 2) return 'Золотая норма: здоровые амбиции, адекватная самооценка, умение договариваться и стоять за себя.';
+          if (c === 3) return 'Уступчивый с виду, но с внутренним стержнем: не любит командовать, пока не задеты личные границы.';
+          if (c === 4) return 'Сильный волевой лидер, организатор, уверенно берёт ответственность и ведёт за собой.';
+          return 'Сверхсильный деспотичный или властный потенциал (' + c + ' ед.): огромная сила воли, которую важно направлять в масштабные цели, а не в подавление близких.';
+        }
+      },
+      2: {
+        name: '2 · Энергия',
+        interp: (c) => {
+          if (c === 0) return 'Энергодефицит: быстро устаёт от рутины, подпитывается от природы, спорта, сна и общения с людьми.';
+          if (c === 1) return 'Чувствительная батарейка: нужна регулярная перезагрузка, режим дня и творческая разрядка.';
+          if (c === 2) return 'Оптимальный запас жизненной силы для работы, семьи и стабильного темпа без выгорания.';
+          if (c === 3) return 'Повышенный магнетизм и азарт: энергия легко включается в движении, спорте и публичности.';
+          return 'Мощный биоэнергетический донор (' + c + ' дв.): притягивает людей, способен заряжать команду и выдерживать высокие нагрузки.';
+        }
+      },
+      3: {
+        name: '3 · Интерес',
+        interp: (c) => {
+          if (c === 0) return 'Практик и гуманитарий: опирается на интуицию и вкус, не любит скучную техническую зубрёжку.';
+          if (c === 1) return 'Любознательность по настроению: быстро загорается новым, но нуждается в живом стимуле.';
+          if (c === 2) return 'Сильный аналитический и технический интерес, тяга к науке, схемам и ремёслам.';
+          return 'Глубокий исследователь (' + c + ' тр.): способный докопаться до сути любой сложной системы и превратить знания в мастерство.';
+        }
+      },
+      4: {
+        name: '4 · Здоровье',
+        interp: (c) => {
+          if (c === 0) return 'Тело требует бережного режима: важно не работать на износ и вовремя восстанавливаться.';
+          if (c === 1) return 'Базовый запас прочности: при разумной нагрузке и спорте организм надёжно держит темп.';
+          return 'Высокая физическая выносливость (' + c + ' четв.): крепкая конституция, природный запас сил и стойкость.';
+        }
+      },
+      5: {
+        name: '5 · Логика',
+        interp: (c) => {
+          if (c === 0) return 'Образное, творческое и интуитивное мышление: решения принимаются сердцем и чувством момента.';
+          if (c === 1) return 'Сочетание интуиции и здравого смысла: умеет планировать, но оставляет место импровизации.';
+          return 'Сильный стратег и аналитик (' + c + ' пят.): быстро просчитывает ходы, видит закономерности и редкую выгоду.';
+        }
+      },
+      6: {
+        name: '6 · Труд и Материя',
+        interp: (c) => {
+          if (c === 0) return 'Не создан для тяжёлой рутины: деньги приходят через интеллект, управление, творчество и идеи.';
+          if (c === 1) return 'Золотые руки и вкус к качеству: ценит комфорт, умеет работать руками и управлять ресурсами.';
+          return 'Мощная материальная хватка (' + c + ' шест.): трудоголизм, масштабное мышление и тяга к большому капиталу.';
+        }
+      },
+      7: {
+        name: '7 · Удача',
+        interp: (c) => {
+          if (c === 0) return 'Путь self-made: всё достигается личным трудом и опытом, без опоры на слепое везение.';
+          if (c === 1) return 'Знак поддержки судьбы: в критический момент находятся нужные люди, подсказки и шансы.';
+          return 'Поцелованный Вселенной (' + c + ' сем.): сильная интуитивная защита, везение и чуйка на правильные двери.';
+        }
+      },
+      8: {
+        name: '8 · Долг',
+        interp: (c) => {
+          if (c === 0) return 'Свободолюбивый дух: не терпит навязанного чувства вины, учится ответственности по собственному выбору.';
+          if (c === 1) return 'Надёжный и порядочный человек, умеющий держать слово и заботиться о близких.';
+          return 'Гиперответственность (' + c + ' восьм.): склонен тащить на себе чужие проблемы, важно не забывать о себе.';
+        }
+      },
+      9: {
+        name: '9 · Память',
+        interp: (c) => {
+          if (c === 0) return 'Лёгкое отношение к прошлому: не застревает в обидах, но требует записей и структурных заметок.';
+          if (c === 1) return 'Хорошая оперативная память и быстрая обучаемость.';
+          return 'Феноменальная память и проницательность (' + c + ' дев.): всё помнит, глубоко анализирует людей и события.';
+        }
+      }
+    };
+
+    const SYCHAI_INFO = {
+      1: { title: 'Единица · Лидер и Первопроходец', ego: 'Хочу признания, статуса и свободы решать самому.', mission: 'Вести за собой созидательно, без деспотизма и обид.' },
+      2: { title: 'Двойка · Дипломат и Психолог', ego: 'Хочу гармонии, душевного тепла и понимания отношений.', mission: 'Объединять людей и гасить конфликты без сомнений и жертвенности.' },
+      3: { title: 'Тройка · Наставник и Эксперт', ego: 'Хочу управлять, обучать и контролировать процессы.', mission: 'Делиться мудростью и аналитикой, убирая категоричность и азарт.' },
+      4: { title: 'Четвёрка · Новатор и Реформатор', ego: 'Хочу честности, порядка и нестандартных решений.', mission: 'Создавать новые системы и трансформировать устаревшие правила.' },
+      5: { title: 'Пятёрка · Коммуникатор и Стратег', ego: 'Хочу свободы, выгоды, масштаба и логичной ясности.', mission: 'Масштабировать проекты и связывать людей через честный обмен.' },
+      6: { title: 'Шестёрка · Эстет и Магнит Комфорта', ego: 'Хочу красоты, любви, удовольствия и высокого уровня жизни.', mission: 'Нести гармонию и изобилие, преодолевая лень и ожидание идеала.' },
+      7: { title: 'Семёрка · Философ и Кризис-менеджер', ego: 'Хочу глубины, смысла, признания уникальности и тишины.', mission: 'Трансформировать кризисы в мудрость и вести людей к осознанности.' },
+      8: { title: 'Восьмёрка · Архитектор Материи', ego: 'Хочу результата, контроля, справедливости и финансовой опоры.', mission: 'Строить долговечные материальные и деловые системы с холодной головой.' },
+      9: { title: 'Девятка · Служение и Масштаб', ego: 'Хочу быть нужным, спасать, побеждать и видеть большую цель.', mission: 'Служить людям масштабно через опыт, не сгорая от эмоциональных качелей.' }
+    };
+
+    const TAROT_ARCANA = {
+      1: ['I · Маг', 'Воля, инициатива, мастерство слова и запуск новых проектов.'],
+      2: ['II · Верховная Жрица', 'Глубокая интуиция, тайные знания, тонкое чутьё и наблюдение.'],
+      3: ['III · Императрица', 'Изобилие, красота, творческий рост, забота и плодородие идей.'],
+      4: ['IV · Император', 'Структура, власть, порядок, защита границ и стратегический расчёт.'],
+      5: ['V · Иерофант', 'Наставничество, традиции, обучение, авторитет и передача опыта.'],
+      6: ['VI · Влюблённые', 'Выбор сердцем, партнёрство, притягательность и искусство союза.'],
+      7: ['VII · Колесница', 'Прорыв, движение вперёд, победа, амбиции и управление потоком.'],
+      8: ['VIII · Справедливость', 'Баланс, честность, причинно-следственные связи и ясность ума.'],
+      9: ['IX · Отшельник', 'Мудрость, глубина, самодостаточность и поиск истинного смысла.'],
+      10: ['X · Колесо Фортуны', 'Поворотные шансы, циклы удачи, поток возможностей и перемен.'],
+      11: ['XI · Сила', 'Внутренняя мощь, харизма, укрощение страстей и мягкое лидерство.'],
+      12: ['XII · Повешенный', 'Нестандартный взгляд под другим углом, глубина и пересборка.'],
+      13: ['XIII · Смерть (Трансформация)', 'Полное обновление, смелость закрывать старое и рождаться заново.'],
+      14: ['XIV · Умеренность', 'Алхимия баланса, гармония, исцеление и золотая середина.'],
+      15: ['XV · Дьявол', 'Мощный магнетизм, амбиции, страсть, большие деньги и проверка искушением.'],
+      16: ['XVI · Башня', 'Разрушение иллюзий, квантовый скачок и строительство на прочном фундаменте.'],
+      17: ['XVII · Звезда', 'Вдохновение, талант, путеводная мечта и признание на расстоянии.'],
+      18: ['XVIII · Луна', 'Богатое воображение, работа с подсознанием, мистика и психология.'],
+      19: ['XIX · Солнце', 'Триумф, радость, яркая проявленность, успех и тепло для окружающих.'],
+      20: ['XX · Страшный Суд', 'Пробуждение призвания, сила рода и выход на новый уровень судьбы.'],
+      21: ['XXI · Мир', 'Масштаб без границ, гармония, путешествия и выход на широкую аудиторию.'],
+      22: ['XXII · Шут (Нулевой Аркан)', 'Свобода, лёгкость старта, смелость идти в новое без страха.']
+    };
+
+    const CRYSTALS = [
+      { name: 'Розовый кварц и Гранат', color: 'Пудрово-розовый и рубиновый', note: 'Усиливает магнетизм, личную силу и смелость проявляться.' },
+      { name: 'Лунный камень и Аметист', color: 'Жемчужный и фиолетовый', note: 'Балансирует эмоции, усиливает интуицию и ясность снов.' },
+      { name: 'Цитрин и Тигровый глаз', color: 'Золотисто-медовый', note: 'Притягивает финансовые возможности, фокус и уверенность в сделках.' },
+      { name: 'Зелёный авантюрин и Нефрит', color: 'Изумрудно-нефритовый', note: 'Укрепляет выносливость, удачу в делах и спокойную опору.' },
+      { name: 'Лабрадорит и Горный хрусталь', color: 'Северное сияние и прозрачный лёд', note: 'Защищает энергополе и помогает держать фокус на главной цели.' }
+    ];
+
+    const KARMIC_MEANINGS = {
+      13: 'Кармическое число 13 — Урок дисциплины и трансформации: успех приходит через системный труд, доведение дел до конца и отказ от желания срезать путь.',
+      14: 'Кармическое число 14 — Урок свободы и меры: важно сохранять фокус, избегать крайностей, зависимостей и распыления энергии.',
+      16: 'Кармическое число 16 — Урок пересборки эго: жизнь периодически обновляет устаревшие опоры, чтобы вывести к более глубокой мудрости и искренности.',
+      19: 'Кармическое число 19 — Урок власти и служения: даёт огромный лидерский потенциал, который важно использовать в помощь людям, а не ради подавления.'
+    };
+
+    /* =========================================================
+       CORE CALCULATION ENGINE
+       ========================================================= */
+    function reduceToSingle(n) {
+      let val = Math.abs(Number(n));
+      while (val > 9) {
+        val = String(val).split('').reduce((a, b) => a + Number(b), 0);
+      }
+      return val === 0 ? 9 : val;
+    }
+
+    function sumDigits(n) {
+      return String(Math.abs(Number(n))).split('').reduce((a, b) => a + Number(b), 0);
+    }
+
+    function calculateProfile(isoDate, name = '') {
+      const [yyyy, mm, dd] = isoDate.split('-');
+      const dayNum = Number(dd);
+      const monthNum = Number(mm);
+      const yearNum = Number(yyyy);
+
+      // Clean digits without leading zeros on day/month for classical Pythagoras working numbers
+      const cleanDateStr = `${dayNum}${monthNum}${yearNum}`;
+      const allDigitsWithZeros = `${dd}${mm}${yyyy}`;
+
+      // 4 Working numbers per screenshot & classical Pythagoras:
+      // N1: sum of all digits in birth date
+      const n1 = cleanDateStr.split('').reduce((acc, ch) => acc + Number(ch), 0);
+      // N2: sum of digits of N1 (keep two-digit if >= 10)
+      const n2 = sumDigits(n1);
+      // N3: N1 - 2 * first non-zero digit of day
+      const firstDayDigit = Number(String(dayNum)[0]);
+      const n3 = Math.abs(n1 - 2 * firstDayDigit);
+      // N4: sum of digits of N3 (keep two-digit if >= 10)
+      const n4 = sumDigits(n3);
+
+      // Destiny number (1-9)
+      const destiny = reduceToSingle(n1);
+
+      // Collect all digits for Pythagoras 3x3 matrix (date digits + n1, n2, n3, n4)
+      const fullDigitPool = `${cleanDateStr}${n1}${n2}${n3}${n4}`.split('').filter(d => d !== '0');
+      const counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 };
+      fullDigitPool.forEach(d => {
+        const num = Number(d);
+        if (counts[num] !== undefined) counts[num]++;
+      });
+
+      // Date-only digit counts (for Sychai 1-9 presence)
+      const dateOnlyCounts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 };
+      allDigitsWithZeros.split('').forEach(d => {
+        const num = Number(d);
+        if (dateOnlyCounts[num] !== undefined) dateOnlyCounts[num]++;
+      });
+
+      // Thousand code evaluation (exact screenshot logic)
+      const pos1Code = `${n1}${n2}`;
+      const pos2Code = `${n3}${n4}`;
+      const pos1Match = THOUSAND_DB[pos1Code] ? pos1Code : null;
+      const pos2Match = THOUSAND_DB[pos2Code] ? pos2Code : null;
+
+      let thousandState = 'none';
+      if (pos1Match && pos2Match) thousandState = 'both';
+      else if (pos1Match) thousandState = 'pos1';
+      else if (pos2Match) thousandState = 'pos2';
+
+      // Sychai Consciousness (Day) & Mission (Total Sum)
+      const sychaiConsciousness = reduceToSingle(dayNum);
+      const sychaiMission = destiny;
+
+      // 4-digit Money Code
+      const m1 = reduceToSingle(dayNum);
+      const m2 = reduceToSingle(monthNum);
+      const m3 = reduceToSingle(yearNum);
+      const m4 = reduceToSingle(m1 + m2 + m3);
+      const moneyCode = `${m1}${m2}${m3}${m4}`;
+
+      // 8 Lines of Power
+      const lines = [
+        { name: 'Целеустремлённость (1-4-7)', count: counts[1] + counts[4] + counts[7] },
+        { name: 'Семья и союзы (2-5-8)', count: counts[2] + counts[5] + counts[8] },
+        { name: 'Стабильность и привычки (3-6-9)', count: counts[3] + counts[6] + counts[9] },
+        { name: 'Самооценка и проявленность (1-2-3)', count: counts[1] + counts[2] + counts[3] },
+        { name: 'Быт и материальная опора (4-5-6)', count: counts[4] + counts[5] + counts[6] },
+        { name: 'Талант и глубина (7-8-9)', count: counts[7] + counts[8] + counts[9] },
+        { name: 'Темперамент и магнетизм (3-5-7)', count: counts[3] + counts[5] + counts[7] },
+        { name: 'Духовность и масштаб (1-5-9)', count: counts[1] + counts[5] + counts[9] }
+      ];
+
+      // Labels & Karma markers
+      const tags = [];
+
+      // Gift / Vocation tags
+      if (counts[2] >= 3 && (counts[6] >= 2 || counts[4] >= 2 || counts[7] >= 1)) {
+        tags.push({
+          type: 'gift',
+          badge: 'Призвание',
+          title: '🏅 Код Спортсмена и Чемпиона',
+          desc: 'Высокая жизненная энергия (222+) в связке с физической выносливостью и азартом (4/6/7). Раскрывается максимально ярко при подключении тела, дисциплины и регулярных тренировок с раннего возраста.'
+        });
+      }
+      if (counts[5] >= 2 && counts[6] >= 2 && counts[1] >= 3) {
+        tags.push({
+          type: 'gift',
+          badge: 'Капитал',
+          title: '💎 Код Бизнесмена и Миллионера',
+          desc: 'Стратегический расчёт (55+), денежная хватка (66+) и сильный характер (111+). Умение видеть прибыль, строить коммерческие системы и монетизировать идеи.'
+        });
+      }
+      if (counts[1] >= 4 || (counts[1] >= 3 && (destiny === 1 || destiny === 8))) {
+        tags.push({
+          type: 'gift',
+          badge: 'Власть',
+          title: '👑 Код Прирождённого Босса',
+          desc: 'Сильное лидерское ядро: способность принимать непопулярные решения, организовывать процессы и брать ответственность за команду.'
+        });
+      }
+      if (counts[3] >= 2 && counts[2] >= 2 && (counts[1] >= 3 || destiny === 3 || destiny === 5)) {
+        tags.push({
+          type: 'gift',
+          badge: 'Медиа',
+          title: '✨ Код Блогера, Артиста и Медиа-звезды',
+          desc: 'Яркая подача, коммуникабельность и живая энергетика (33+ и 22+). Легко удерживает внимание аудитории и притягивает симпатии через личный бренд.'
+        });
+      }
+      if (counts[2] >= 3 && (counts[5] >= 2 || counts[7] >= 2 || counts[9] >= 2)) {
+        tags.push({
+          type: 'gift',
+          badge: 'Интуиция',
+          title: '🔮 Код Целителя, Психолога и Интуита',
+          desc: 'Мощное биополе (222+) в союзе с тонкой проницательностью (5/7/9). Тонко считывает состояние людей и помогает им находить выход из тупиков.'
+        });
+      }
+      if (counts[7] >= 2) {
+        tags.push({
+          type: 'gift',
+          badge: 'Фортуна',
+          title: '🍀 Код Везунчика / Знак Ангела-Хранителя',
+          desc: 'Усиленный сектор удачи (77+): повышенная интуитивная защита и способность оказываться в нужное время в нужном месте.'
+        });
+      }
+      if (counts[2] + counts[5] + counts[8] >= 5) {
+        tags.push({
+          type: 'gift',
+          badge: 'Союз',
+          title: '🕊️ Код Хранителя Семьи и Дипломата',
+          desc: 'Мощная линия семьи (2-5-8 от 5 цифр): умение выстраивать глубокие, тёплые отношения и создавать надёжную опору для близких.'
+        });
+      }
+
+      // Karmic markers
+      [n1, n2, n3, n4].forEach((val, idx) => {
+        if (KARMIC_MEANINGS[val]) {
+          tags.push({
+            type: 'karma',
+            badge: `Карма · N${idx + 1}=${val}`,
+            title: `⚡ Кармическое число ${val}`,
+            desc: KARMIC_MEANINGS[val]
+          });
+        }
+      });
+
+      if (counts[1] >= 5) {
+        tags.push({
+          type: 'karma',
+          badge: 'Карма власти',
+          title: '🔥 Карма Гордыни и Сверхсилы (11111+)',
+          desc: 'Огромный запас воли требует масштабной реализации в деле. Без большой цели энергия начинает давить на близких и провоцировать конфликты.'
+        });
+      }
+      if (counts[8] === 0) {
+        tags.push({
+          type: 'karma',
+          badge: 'Родовой урок',
+          title: '🗝️ Кармический урок Свободы и Рода (пустая 8)',
+          desc: 'Человек приходит без навязанного чувства долга и учится строить ответственность и уважение к старшим осознанно, по любви, а не из страха.'
+        });
+      }
+      const emptyCount = Object.values(counts).filter(v => v === 0).length;
+      if (emptyCount >= 3) {
+        tags.push({
+          type: 'karma',
+          badge: 'Опыт души',
+          title: `🌑 Печать Нового Опыта (${emptyCount} пустых сектора)`,
+          desc: 'В матрице несколько пустых ячеек — это признак гибкой души, которая в этой жизни осваивает новые качества с чистого листа.'
+        });
+      }
+
+      // Tarot Arcana by day (1-22 reduction)
+      let arcanaNum = dayNum;
+      while (arcanaNum > 22) arcanaNum -= 22;
+      const tarot = TAROT_ARCANA[arcanaNum] || TAROT_ARCANA[1];
+
+      // Personal Year & Personal Day
+      const now = new Date();
+      const curYear = now.getFullYear();
+      const curMonth = now.getMonth() + 1;
+      const curDay = now.getDate();
+      const personalYear = reduceToSingle(dayNum + monthNum + curYear);
+      const personalDay = reduceToSingle(personalYear + curMonth + curDay);
+
+      // Crystal
+      const crystal = CRYSTALS[(destiny - 1) % CRYSTALS.length];
+
+      return {
+        isoDate,
+        formattedDate: `${dd}.${mm}.${yyyy}`,
+        name: name.trim(),
+        n1, n2, n3, n4,
+        destiny,
+        counts,
+        dateOnlyCounts,
+        pos1Code,
+        pos2Code,
+        pos1Match,
+        pos2Match,
+        thousandState,
+        sychaiConsciousness,
+        sychaiMission,
+        moneyCode,
+        lines,
+        tags,
+        tarot,
+        personalYear,
+        personalDay,
+        crystal
+      };
+    }
+
+    /* =========================================================
+       RENDERING LOGIC
+       ========================================================= */
+    let currentProfile = null;
+    let selectedSector = 1;
+
+    function renderProfile(p) {
+      currentProfile = p;
+
+      // 1. Working numbers strip
+      document.getElementById('workNumsStrip').innerHTML = `
+        <div class="stat-box"><div class="lbl">1-е число (N1)</div><div class="val">${p.n1}</div></div>
+        <div class="stat-box"><div class="lbl">2-е число (N2)</div><div class="val">${p.n2}</div></div>
+        <div class="stat-box"><div class="lbl">3-е число (N3)</div><div class="val">${p.n3}</div></div>
+        <div class="stat-box"><div class="lbl">4-е число (N4)</div><div class="val">${p.n4}</div></div>
+        <div class="stat-box"><div class="lbl">Число Судьбы</div><div class="val">${p.destiny}</div></div>
+      `;
+      document.getElementById('destinyBadge').textContent = `ЧС ${p.destiny}`;
+
+      // 2. Thousand Code Block
+      const formulaHtml = `
+        <span class="num-pill ${p.pos1Match ? 'hit' : ''}">Позиция 1 (N1+N2): ${p.pos1Code}</span>
+        <span style="color:var(--text-dim);">·</span>
+        <span class="num-pill ${p.pos2Match ? 'hit' : ''}">Позиция 2 (N3+N4): ${p.pos2Code}</span>
+      `;
+      document.getElementById('thousandFormula').innerHTML = formulaHtml;
+
+      const tBadge = document.getElementById('thousandBadge');
+      const tHeadline = document.getElementById('thousandHeadline');
+      const tAgeNote = document.getElementById('thousandAgeNote');
+      const tDetails = document.getElementById('thousandDetails');
+      const pFill = document.getElementById('powerFill');
+      const pLabel = document.getElementById('powerLabel');
+
+      if (p.thousandState === 'both') {
+        const d1 = THOUSAND_DB[p.pos1Match];
+        const d2 = THOUSAND_DB[p.pos2Match];
+        const maxPow = Math.max(d1.power, d2.power);
+        tBadge.textContent = `Двойной знак · ${p.pos1Match} и ${p.pos2Match}`;
+        tHeadline.textContent = `Двойной Код Тысячника: ${p.pos1Match} (до 49 лет) + ${p.pos2Match} (с 50 лет)`;
+        pFill.style.width = `${maxPow}%`;
+        pLabel.textContent = `Мощность программы: ${maxPow}% (Двойной вектор)`;
+        tAgeNote.innerHTML = `<strong>Возрастная программа:</strong> у вас присутствуют <strong>оба знака одновременно</strong> — необходимо реализовывать свой потенциал всю жизнь, с раннего детства до самой старости, не сбавляя оборотов.`;
+        tDetails.innerHTML = `
+          <p style="margin-bottom:8px;"><strong style="color:var(--champagne);">1-я позиция (${d1.title}):</strong> ${d1.desc}</p>
+          <p style="margin-bottom:8px;"><strong style="color:var(--champagne);">2-я позиция (${d2.title}):</strong> ${d2.desc}</p>
+          <p style="font-size:12.5px; color:var(--rose-quartz);"><strong>Закон тысячника:</strong> нет среднего пути — масштаб открывается через упорный труд и контроль гордыни.</p>
+        `;
+      } else if (p.thousandState === 'pos1') {
+        const d1 = THOUSAND_DB[p.pos1Match];
+        tBadge.textContent = `Код ${p.pos1Match} · 1-я позиция`;
+        tHeadline.textContent = d1.title;
+        pFill.style.width = `${d1.power}%`;
+        pLabel.textContent = `${d1.level} (${d1.power}%)`;
+        tAgeNote.innerHTML = `<strong>Возрастное окно (1-я позиция):</strong> код стоит в первой паре чисел (N1+N2) — важно приложить <strong>максимум усилий в первой половине жизни до 49 лет</strong>, чтобы заложить главный фундамент успеха.`;
+        tDetails.innerHTML = `
+          <p style="margin-bottom:8px;">${d1.desc}</p>
+          <p style="font-size:12.5px; color:var(--rose-quartz);"><strong>Закон тысячника:</strong> чем выше код, тем мощнее программа, но тем выше спрос за лень, категоричность и бездействие.</p>
+        `;
+      } else if (p.thousandState === 'pos2') {
+        const d2 = THOUSAND_DB[p.pos2Match];
+        tBadge.textContent = `Код ${p.pos2Match} · 2-я позиция`;
+        tHeadline.textContent = d2.title;
+        pFill.style.width = `${d2.power}%`;
+        pLabel.textContent = `${d2.level} (${d2.power}%)`;
+        tAgeNote.innerHTML = `<strong>Возрастное окно (2-я позиция):</strong> код стоит во второй паре чисел (N3+N4) — главный <strong>взлёт, признание и масштабирование начнутся с 50 лет</strong> на базе накопленного опыта.`;
+        tDetails.innerHTML = `
+          <p style="margin-bottom:8px;">${d2.desc}</p>
+          <p style="font-size:12.5px; color:var(--rose-quartz);"><strong>Закон тысячника:</strong> до 50 лет идёт накопление мастерства и связей, чтобы во второй половине жизни выйти на пик мощности.</p>
+        `;
+      } else {
+        tBadge.textContent = 'Классическая матрица';
+        tHeadline.textContent = 'Прямого знака тысячника нет — устойчивый эволюционный путь';
+        pFill.style.width = '34%';
+        pLabel.textContent = 'Ровный гармоничный масштаб';
+        tAgeNote.innerHTML = `<strong>Преимущество вашей даты:</strong> над вами не висит жёсткий кармический «закон крайностей» тысячника — вы можете расти плавно, без качелей «всё или ничего», опираясь на сильные сектора матрицы.`;
+        tDetails.innerHTML = `Ваши комбинации <strong>${p.pos1Code}</strong> и <strong>${p.pos2Code}</strong> не входят в девятку кодов тысячника (1910, 2810, 2911, 3710, 3811, 3912, 4610, 4711, 4812). Главный ресурс реализации заложен в сильных линиях квадрата Пифагора и Числе Миссии ${p.sychaiMission}.`;
+      }
+
+      // 3. Pythagoras 3x3 Grid
+      const order = [1, 4, 7, 2, 5, 8, 3, 6, 9];
+      document.getElementById('matrixGrid').innerHTML = order.map(num => {
+        const cnt = p.counts[num];
+        const digitsStr = cnt > 0 ? String(num).repeat(cnt) : 'пусто';
+        return `
+          <div class="cell ${selectedSector === num ? 'selected' : ''}" data-sector="${num}">
+            <div class="cell-name">${SECTOR_META[num].name}</div>
+            <div class="cell-digits ${cnt === 0 ? 'empty' : ''}">${digitsStr}</div>
+            <div class="cell-hint">${cnt === 0 ? '0 цифр' : cnt + ' шт.'}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('#matrixGrid .cell').forEach(el => {
+        el.addEventListener('click', () => {
+          selectedSector = Number(el.dataset.sector);
+          renderProfile(currentProfile);
+        });
+      });
+
+      const secMeta = SECTOR_META[selectedSector];
+      const secCnt = p.counts[selectedSector];
+      document.getElementById('cellDetail').innerHTML = `
+        <strong style="color:var(--champagne);">${secMeta.name} (${secCnt > 0 ? String(selectedSector).repeat(secCnt) : 'пусто'}):</strong>
+        ${secMeta.interp(secCnt)}
+      `;
+
+      // 4. Sychai & Money Code
+      document.getElementById('moneyCodeBadge').textContent = `Денежный код: ${p.moneyCode}`;
+      const scInfo = SYCHAI_INFO[p.sychaiConsciousness];
+      const smInfo = SYCHAI_INFO[p.sychaiMission];
+
+      document.getElementById('sychaiCards').innerHTML = `
+        <div class="sychai-card">
+          <div style="font-size:11px; color:var(--text-dim); text-transform:uppercase;">Число Сознания (День)</div>
+          <div class="sychai-num">${p.sychaiConsciousness}</div>
+          <div style="font-size:13px; font-weight:700; color:var(--champagne); margin:4px 0;">${scInfo.title}</div>
+          <div style="font-size:12px; color:var(--text-muted);">${scInfo.ego}</div>
+        </div>
+        <div class="sychai-card">
+          <div style="font-size:11px; color:var(--text-dim); text-transform:uppercase;">Число Миссии (Сумма)</div>
+          <div class="sychai-num">${p.sychaiMission}</div>
+          <div style="font-size:13px; font-weight:700; color:var(--champagne); margin:4px 0;">${smInfo.title}</div>
+          <div style="font-size:12px; color:var(--text-muted);">${smInfo.mission}</div>
+        </div>
+        <div class="sychai-card">
+          <div style="font-size:11px; color:var(--text-dim); text-transform:uppercase;">Финансовый пин-код</div>
+          <div class="sychai-num" style="color:#fde047;">${p.moneyCode}</div>
+          <div style="font-size:13px; font-weight:700; color:var(--champagne); margin:4px 0;">Код денежного потока</div>
+          <div style="font-size:12px; color:var(--text-muted);">Цифры дня, месяца, года и их суммы для финансового фокуса.</div>
+        </div>
+      `;
+
+      document.getElementById('digitsStrip').innerHTML = [1,2,3,4,5,6,7,8,9].map(d => {
+        const c = p.dateOnlyCounts[d];
+        const is26 = (d === 2 || d === 6);
+        return `
+          <div class="d-pill ${c > 0 ? (is26 ? 'highlight' : 'active') : ''}">
+            <div style="font-weight:700; color:${is26 ? '#fde047' : 'var(--rose-quartz)'};">${d}</div>
+            <div style="font-size:11px; color:var(--text-muted);">${c}×</div>
+          </div>
+        `;
+      }).join('');
+
+      const c2 = p.dateOnlyCounts[2];
+      const c6 = p.dateOnlyCounts[6];
+      const text2 = c2 === 0
+        ? 'Двоек в дате нет — в эмоциях вы опираетесь на разум и факты, а не на сентиментальность.'
+        : `Двоек в дате: ${c2} — развитая эмпатия, дипломатичность и умение чувствовать настроение людей.`;
+      const text6 = c6 === 0
+        ? 'Шестёрок в дате нет — вы не привязаны к рутинному быту, материальный успех идёт через идеи и интеллект.'
+        : `Шестёрок в дате: ${c6} — сильная тяга к эстетике, комфорту, качественным вещам и природный магнит для ресурсов.`;
+      document.getElementById('sychai26Text').innerHTML = `<strong>Акцент Сюцай на 2 и 6:</strong> ${text2} ${text6}`;
+
+      // 5. Labels & Karma
+      document.getElementById('tagsCountBadge').textContent = `${p.tags.length} марк.`;
+      if (p.tags.length === 0) {
+        document.getElementById('tagsList').innerHTML = `
+          <div class="tag-item gift">
+            <div class="tag-title">⚖️ Сбалансированный профиль без перекосов</div>
+            <div class="tag-desc">В матрице нет жёстких кармических перегрузов — вы свободны выбирать любую профессию под свои текущие цели.</div>
+          </div>
+        `;
+      } else {
+        document.getElementById('tagsList').innerHTML = p.tags.map(t => `
+          <div class="tag-item ${t.type}">
+            <div class="tag-title">
+              <span>${t.title}</span>
+              <span class="badge ${t.type === 'gift' ? 'mint' : ''}">${t.badge}</span>
+            </div>
+            <div class="tag-desc">${t.desc}</div>
+          </div>
+        `).join('');
+      }
+
+      // 6. 8 Lines of Power
+      document.getElementById('linesList').innerHTML = p.lines.map(l => `
+        <div class="line-item">
+          <span>${l.name}</span>
+          <span class="line-count">${l.count}</span>
+        </div>
+      `).join('');
+
+      // 7. Tarot, Personal Year, Crystal
+      document.getElementById('metaCards').innerHTML = `
+        <div class="meta-box">
+          <div class="k">Старший Аркан</div>
+          <div class="v">${p.tarot[0]}</div>
+          <div class="d">${p.tarot[1]}</div>
+        </div>
+        <div class="meta-box">
+          <div class="k">Ритм времени</div>
+          <div class="v">Год ${p.personalYear} · День ${p.personalDay}</div>
+          <div class="d">Личный год ${p.personalYear} задаёт главный вектор, личный день ${p.personalDay} — тактику на сегодня.</div>
+        </div>
+        <div class="meta-box">
+          <div class="k">Камень и цвет</div>
+          <div class="v">${p.crystal.name}</div>
+          <div class="d">${p.crystal.color}. ${p.crystal.note}</div>
+        </div>
+      `;
+
+      // 8. Final Deep Summary
+      const strongestLine = [...p.lines].sort((a, b) => b.count - a.count)[0];
+      const titlePrefix = p.name ? `${p.name} · ` : '';
+      document.getElementById('summaryTitle').textContent = `${titlePrefix}Дата ${p.formattedDate} · Код ${p.n1} · ${p.n2} · ${p.n3} · ${p.n4}`;
+
+      const vectorStr = p.thousandState === 'both'
+        ? `Двойной тысячник (${p.pos1Match} и ${p.pos2Match}) — реализация всю жизнь`
+        : p.thousandState === 'pos1'
+          ? `Тысячник ${p.pos1Match} (1-я позиция) — пик усилий до 49 лет`
+          : p.thousandState === 'pos2'
+            ? `Тысячник ${p.pos2Match} (2-я позиция) — взлёт с 50 лет`
+            : `Эволюционный путь через ЧС ${p.destiny} и Миссию ${p.sychaiMission}`;
+
+      const resourceStr = `${strongestLine.name} (${strongestLine.count} цифр) + Сознание ${p.sychaiConsciousness}`;
+      const growthStr = p.counts[8] === 0
+        ? 'Осознанная ответственность и доверие без навязанного чувства вины'
+        : p.counts[1] >= 4
+          ? 'Управление силой воли и масштабирование без подавления окружения'
+          : 'Перевод внутренних идей и знаний в регулярное действие';
+      const formulaStr = `Эго «${SYCHAI_INFO[p.sychaiConsciousness].title.split('·')[1].trim()}» → Действие через Миссию ${p.sychaiMission} + Денежный код ${p.moneyCode}`;
+
+      document.getElementById('summaryGrid').innerHTML = `
+        <div class="sum-item"><strong>Главный вектор судьбы</strong><span>${vectorStr}</span></div>
+        <div class="sum-item"><strong>Ключевой ресурс матрицы</strong><span>${resourceStr}</span></div>
+        <div class="sum-item"><strong>Главная зона роста</strong><span>${growthStr}</span></div>
+        <div class="sum-item"><strong>Формула реализации</strong><span>${formulaStr}</span></div>
+      `;
+
+      const giftNames = p.tags.filter(t => t.type === 'gift').map(t => t.title.replace(/^[^\s]+\s/, '')).join(', ');
+      document.getElementById('summaryNarrative').textContent =
+        `Личность с Четырёхчисловым кодом ${p.n1}-${p.n2}-${p.n3}-${p.n4} объединяет внутренний запрос Числа Сознания ${p.sychaiConsciousness} и социальную задачу Числа Миссии ${p.sychaiMission}. ` +
+        `Ведущая опора матрицы сосредоточена в линии «${strongestLine.name}» (${strongestLine.count} ед.), а характер (${p.counts[1]} ед.) и энергия (${p.counts[2]} дв.) определяют рабочий ритм без выгорания. ` +
+        (giftNames ? `В матрице ярко проявлены маркеры: ${giftNames}. ` : '') +
+        `Для максимального финансового и личного результата важно соединять природную интуицию Аркана «${p.tarot[0]}» с дисциплиной Личного Года ${p.personalYear}.`;
+    }
+
+    /* =========================================================
+       COMPATIBILITY ENGINE
+       ========================================================= */
+    function renderCompatibility() {
+      const mode = document.getElementById('compatMode').value;
+      const dateA = document.getElementById('dateA').value;
+      const dateB = document.getElementById('dateB').value;
+      if (!dateA || !dateB) return;
+
+      const pA = calculateProfile(dateA);
+      const pB = calculateProfile(dateB);
+
+      const unionNum = reduceToSingle(pA.destiny + pB.destiny);
+      const energyDiff = Math.abs(pA.counts[2] - pB.counts[2]);
+      const charSum = pA.counts[1] + pB.counts[1];
+      const familySum = (pA.counts[2] + pA.counts[5] + pA.counts[8]) + (pB.counts[2] + pB.counts[5] + pB.counts[8]);
+
+      let score = 74;
+      if (energyDiff <= 1) score += 8;
+      if (familySum >= 7) score += 9;
+      if (charSum >= 4 && charSum <= 7) score += 6;
+      if (score > 98) score = 98;
+
+      const modeTitle = mode === 'parent' ? 'Союз «Родитель и Ребёнок»' : 'Любовный и семейный союз';
+      const energyNote = pA.counts[2] > pB.counts[2]
+        ? `Первый партнёр/родитель выступает энергодонором (${pA.counts[2]} дв. против ${pB.counts[2]} дв.) — важно мягко делиться поддержкой, не перегружая.`
+        : pB.counts[2] > pA.counts[2]
+          ? `Второй участник обладает более высокой батарейкой (${pB.counts[2]} дв. против ${pA.counts[2]} дв.) и задаёт темп активности.`
+          : `Равный энергообмен (${pA.counts[2]} и ${pB.counts[2]} дв.) — комфортный, синхронный ритм жизни.`;
+
+      const charNote = mode === 'parent'
+        ? (pB.counts[1] >= 4
+            ? `У ребёнка сильный лидерский характер (${pB.counts[1]} ед.) — работает только уважительный диалог и право выбора, давление вызывает протест.`
+            : `Характер ребёнка (${pB.counts[1]} ед.) хорошо откликается на поддержку, личный пример и понятные ориентиры.`)
+        : (charSum >= 7
+            ? `Два сильных лидера (${pA.counts[1]} и ${pB.counts[1]} ед.) — важно заранее разделять зоны ответственности, чтобы не спорить за руль.`
+            : `Гармоничный баланс воли (${pA.counts[1]} и ${pB.counts[1]} ед.) — легко договариваться и слышать друг друга.`);
+
+      document.getElementById('compatResult').innerHTML = `
+        <div class="card-header">
+          <h2 class="card-title">♡ ${modeTitle}</h2>
+          <span class="badge violet">Число Союза: ${unionNum}</span>
+        </div>
+        <div class="compat-score">
+          <div class="score-ring">${score}%</div>
+          <div>
+            <div style="font-size:17px; font-weight:700; color:var(--champagne);">Резонанс матриц ${pA.formattedDate} + ${pB.formattedDate}</div>
+            <div style="font-size:13px; color:var(--text-muted); margin-top:4px;">
+              Сознание ${pA.sychaiConsciousness} + Сознание ${pB.sychaiConsciousness} · Вектор союза: ${SYCHAI_INFO[unionNum].title}
+            </div>
+          </div>
+        </div>
+        <div class="summary-grid">
+          <div class="sum-item"><strong>Энергообмен (сектор 2)</strong><span>${energyNote}</span></div>
+          <div class="sum-item"><strong>Баланс характеров (сектор 1)</strong><span>${charNote}</span></div>
+          <div class="sum-item"><strong>Семейный вектор (2-5-8)</strong><span>Суммарная сила линии семьи: ${familySum} цифр — ${familySum >= 7 ? 'высокий потенциал крепкого дома и взаимовыручки.' : 'союз держится на общих интересах и осознанном диалоге.'}</span></div>
+          <div class="sum-item"><strong>Задача Числа Союза (${unionNum})</strong><span>${SYCHAI_INFO[unionNum].mission}</span></div>
+        </div>
+      `;
+    }
+
+    /* =========================================================
+       HISTORY, COPY & PNG CARD EXPORT
+       ========================================================= */
+    const HIST_KEY = 'astralkod_history_v4';
+
+    function saveHistory(p) {
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem(HIST_KEY)) || []; } catch (e) {}
+      list = list.filter(item => item.isoDate !== p.isoDate || item.name !== p.name);
+      list.unshift({ isoDate: p.isoDate, formattedDate: p.formattedDate, name: p.name, code: `${p.n1}-${p.n2}-${p.n3}-${p.n4}` });
+      list = list.slice(0, 12);
+      localStorage.setItem(HIST_KEY, JSON.stringify(list));
+      renderHistory();
+    }
+
+    function renderHistory() {
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem(HIST_KEY)) || []; } catch (e) {}
+      const box = document.getElementById('historyList');
+      if (list.length === 0) {
+        box.innerHTML = '<span style="font-size:12px; color:var(--text-dim);">История расчётов пока пуста.</span>';
+        return;
+      }
+      box.innerHTML = list.map((item, idx) => `
+        <button class="hist-item" type="button" data-idx="${idx}">
+          <span>${item.name ? item.name + ' · ' : ''}${item.formattedDate}</span>
+          <span style="color:var(--rose-quartz); font-weight:700;">${item.code}</span>
+        </button>
+      `).join('');
+
+      box.querySelectorAll('.hist-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = list[Number(btn.dataset.idx)];
+          document.getElementById('birthDate').value = item.isoDate;
+          document.getElementById('personName').value = item.name || '';
+          runCalculation(false);
+        });
+      });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function buildTextReport(p) {
+      const thousandLine = p.thousandState === 'both'
+        ? `Двойной Код Тысячника: ${p.pos1Match} (до 49 лет) + ${p.pos2Match} (с 50 лет)`
+        : p.thousandState === 'pos1'
+          ? `Код Тысячника: ${p.pos1Match} (1-я позиция — максимум усилий до 49 лет)`
+          : p.thousandState === 'pos2'
+            ? `Код Тысячника: ${p.pos2Match} (2-я позиция — взлёт с 50 лет)`
+            : `Кода тысячника нет (${p.pos1Code} / ${p.pos2Code})`;
+
+      return [
+        `✦ АСТРАЛКОД · НУМЕРОЛОГИЧЕСКИЙ РАЗБОР`,
+        `${p.name ? 'Имя: ' + p.name + '\n' : ''}Дата рождения: ${p.formattedDate}`,
+        `Четырёхчисловой код: ${p.n1} · ${p.n2} · ${p.n3} · ${p.n4}`,
+        thousandLine,
+        `Число Судьбы: ${p.destiny} | Сюцай: Сознание ${p.sychaiConsciousness} / Миссия ${p.sychaiMission}`,
+        `Денежный пин-код: ${p.moneyCode} | Аркан Таро: ${p.tarot[0]}`,
+        ``,
+        `Психоматрица Пифагора:`,
+        `1 (Характер): ${p.counts[1] || 0} | 4 (Здоровье): ${p.counts[4] || 0} | 7 (Удача): ${p.counts[7] || 0}`,
+        `2 (Энергия): ${p.counts[2] || 0} | 5 (Логика): ${p.counts[5] || 0} | 8 (Долг): ${p.counts[8] || 0}`,
+        `3 (Интерес): ${p.counts[3] || 0} | 6 (Труд): ${p.counts[6] || 0} | 9 (Память): ${p.counts[9] || 0}`,
+        ``,
+        `Итоговое саммари:`,
+        document.getElementById('summaryNarrative').textContent
+      ].join('\n');
+    }
+
+    function exportCardPng(p) {
+      const canvas = document.getElementById('exportCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = 1080, H = 1920;
+
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, '#140b1d');
+      grad.addColorStop(0.5, '#251435');
+      grad.addColorStop(1, '#120a19');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = 'rgba(244, 184, 204, 0.35)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(48, 48, W - 96, H - 96);
+
+      ctx.fillStyle = '#f4b8cc';
+      ctx.font = 'bold 46px Georgia, serif';
+      ctx.fillText('✦ АСТРАЛКОД · ПАСПОРТ МАТРИЦЫ', 90, 145);
+
+      ctx.fillStyle = '#fdf6f9';
+      ctx.font = 'bold 64px Georgia, serif';
+      ctx.fillText(`${p.name ? p.name + ' · ' : ''}${p.formattedDate}`, 90, 240);
+
+      ctx.fillStyle = '#fde047';
+      ctx.font = 'bold 42px sans-serif';
+      ctx.fillText(`Формула: ${p.n1} · ${p.n2} · ${p.n3} · ${p.n4}`, 90, 320);
+
+      const tText = p.thousandState === 'both'
+        ? `Двойной тысячник: ${p.pos1Match} и ${p.pos2Match} (вся жизнь)`
+        : p.thousandState === 'pos1'
+          ? `Код тысячника ${p.pos1Match} (до 49 лет)`
+          : p.thousandState === 'pos2'
+            ? `Код тысячника ${p.pos2Match} (взлёт с 50 лет)`
+            : `ЧС ${p.destiny} · Сюцай ${p.sychaiConsciousness}/${p.sychaiMission}`;
+      ctx.fillStyle = '#f5deb3';
+      ctx.font = '36px sans-serif';
+      ctx.fillText(tText, 90, 390);
+
+      // Draw 3x3 Matrix
+      const order = [1, 4, 7, 2, 5, 8, 3, 6, 9];
+      const startX = 90, startY = 470, boxW = 285, boxH = 210, gap = 22;
+      order.forEach((num, idx) => {
+        const col = idx % 3;
+        const row = Math.floor(idx / 3);
+        const x = startX + col * (boxW + gap);
+        const y = startY + row * (boxH + gap);
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+        ctx.fillRect(x, y, boxW, boxH);
+        ctx.strokeStyle = 'rgba(244, 184, 204, 0.3)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x, y, boxW, boxH);
+
+        ctx.fillStyle = '#c8b6c9';
+        ctx.font = '24px sans-serif';
+        ctx.fillText(SECTOR_META[num].name, x + 22, y + 48);
+
+        const cnt = p.counts[num];
+        ctx.fillStyle = cnt > 0 ? '#f4b8cc' : 'rgba(200,182,201,0.35)';
+        ctx.font = 'bold 58px Georgia, serif';
+        ctx.fillText(cnt > 0 ? String(num).repeat(cnt) : '—', x + 22, y + 135);
+      });
+
+      // Summary wrap
+      ctx.fillStyle = '#f4b8cc';
+      ctx.font = 'bold 36px Georgia, serif';
+      ctx.fillText(`Денежный код: ${p.moneyCode}   |   Аркан: ${p.tarot[0]}`, 90, 1230);
+
+      ctx.fillStyle = '#fdf6f9';
+      ctx.font = '30px sans-serif';
+      const words = document.getElementById('summaryNarrative').textContent.split(' ');
+      let line = '', yPos = 1310;
+      for (let w of words) {
+        const test = line + w + ' ';
+        if (ctx.measureText(test).width > 900) {
+          ctx.fillText(line, 90, yPos);
+          line = w + ' ';
+          yPos += 44;
+          if (yPos > 1780) break;
+        } else {
+          line = test;
+        }
+      }
+      if (yPos <= 1780) ctx.fillText(line, 90, yPos);
+
+      const link = document.createElement('a');
+      link.download = `astralkod-${p.isoDate}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Карточка PNG скачана');
+    }
+
+    /* =========================================================
+       EVENT LISTENERS
+       ========================================================= */
+    function runCalculation(shouldSave = true) {
+      const val = document.getElementById('birthDate').value;
+      if (!val) {
+        showToast('Выберите дату рождения');
+        return;
+      }
+      const name = document.getElementById('personName').value;
+      const profile = calculateProfile(val, name);
+      renderProfile(profile);
+      if (shouldSave) saveHistory(profile);
+    }
+
+    document.getElementById('calcBtn').addEventListener('click', () => runCalculation(true));
+
+    document.querySelectorAll('.presets .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('birthDate').value = btn.dataset.date;
+        document.getElementById('personName').value = btn.dataset.name || '';
+        runCalculation(true);
+      });
+    });
+
+    document.getElementById('copyReportBtn').addEventListener('click', async () => {
+      if (!currentProfile) return;
+      try {
+        await navigator.clipboard.writeText(buildTextReport(currentProfile));
+        showToast('Полный разбор скопирован в буфер обмена');
+      } catch (e) {
+        showToast('Не удалось скопировать автоматически');
+      }
+    });
+
+    document.getElementById('downloadPngBtn').addEventListener('click', () => {
+      if (currentProfile) exportCardPng(currentProfile);
+    });
+
+    document.getElementById('clearHistBtn').addEventListener('click', () => {
+      localStorage.removeItem(HIST_KEY);
+      renderHistory();
+      showToast('История очищена');
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.dataset.tab;
+        document.getElementById('tab-personal').classList.toggle('hidden', tab !== 'personal');
+        document.getElementById('tab-compat').classList.toggle('hidden', tab !== 'compat');
+        if (tab === 'compat') renderCompatibility();
+      });
+    });
+
+    document.getElementById('calcCompatBtn').addEventListener('click', renderCompatibility);
+
+    // Initial boot
+    renderHistory();
+    runCalculation(false);
+    renderCompatibility();
+  </script>
+</body>
+</html>
